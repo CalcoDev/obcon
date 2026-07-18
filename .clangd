@@ -1,0 +1,7 @@
+CompileFlags:
+  CompilationDatabase: build/dev
+  Add:
+    - -std=c11
+
+Diagnostics:
+  UnusedIncludes: Strict

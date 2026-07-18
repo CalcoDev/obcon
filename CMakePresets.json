@@ -1,0 +1,44 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 22,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "dev",
+      "displayName": "Dev (Clang + Ninja)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/dev",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_C_COMPILER": "clang",
+        "OB_BUILD_DESKTOP": "ON",
+        "OB_BUILD_WEB": "ON",
+        "OB_BUILD_ESP32": "ON",
+        "OB_PLATFORM_STATIC_DISPATCH": "OFF"
+      }
+    },
+    {
+      "name": "dev-static",
+      "displayName": "Dev Static Dispatch (Clang + Ninja)",
+      "inherits": "dev",
+      "binaryDir": "${sourceDir}/build/dev-static",
+      "cacheVariables": {
+        "OB_PLATFORM_STATIC_DISPATCH": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "build-dev",
+      "configurePreset": "dev"
+    },
+    {
+      "name": "build-dev-static",
+      "configurePreset": "dev-static"
+    }
+  ]
+}
